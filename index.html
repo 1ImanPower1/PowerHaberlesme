@@ -3,175 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Power Haberleşme - Live</title>
+    <title>Power Haberleşme - Ultra Pro</title>
     <style>
-        /* Modern CSS Sıfırlama ve Değişkenler */
+        /* --- ULTRA PRO TASARIM (Discord / Zoom Karışımı) --- */
         :root {
-            --bg-dark: #0f172a;
-            --panel-bg: #1e293b;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --success: #10b981;
-            --danger: #ef4444;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
+            --bg-main: #0B0F19;
+            --bg-panel: #151A27;
+            --bg-chat: #1E2536;
+            --accent: #6366F1;
+            --accent-hover: #4F46E5;
+            --text-main: #F1F5F9;
+            --text-sub: #94A3B8;
+            --danger: #F43F5E;
+            --success: #10B981;
+            --border: #2A3143;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
         
-        body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
-        /* --- ŞIK GİRİŞ EKRANI --- */
-        #login-container {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            animation: fadeIn 0.5s ease-out;
+        /* GİRİŞ EKRANI */
+        #login-screen {
+            background: var(--bg-panel); padding: 40px; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid var(--border);
+            width: 100%; max-width: 380px; text-align: center;
         }
+        #login-screen h2 { font-size: 28px; margin-bottom: 10px; color: white; letter-spacing: -0.5px; }
+        #login-screen p { color: var(--text-sub); margin-bottom: 25px; font-size: 15px; }
         
-        #login-container h2 { margin-bottom: 8px; font-size: 24px; font-weight: 600; }
-        #login-container p { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
-
-        .auth-input {
-            width: 100%; padding: 14px; margin-bottom: 15px;
-            background-color: #0f172a; color: white;
-            border: 1px solid var(--border-color); border-radius: 8px;
-            font-size: 15px; outline: none; transition: border-color 0.3s;
+        .input-group { position: relative; margin-bottom: 15px; }
+        .pro-input {
+            width: 100%; padding: 16px; background: var(--bg-chat); border: 1px solid var(--border);
+            color: white; border-radius: 12px; font-size: 15px; outline: none; transition: 0.3s;
         }
-        .auth-input:focus { border-color: var(--primary); }
-
-        .auth-btn {
-            width: 100%; padding: 14px; margin-bottom: 10px;
-            background-color: var(--primary); color: white;
-            border: none; border-radius: 8px; font-size: 16px; font-weight: 600;
-            cursor: pointer; transition: background-color 0.3s, transform 0.1s;
-        }
-        .auth-btn:hover { background-color: var(--primary-hover); }
-        .auth-btn:active { transform: scale(0.98); }
-        .auth-btn.register { background-color: transparent; border: 1px solid var(--success); color: var(--success); }
-        .auth-btn.register:hover { background-color: rgba(16, 185, 129, 0.1); }
-
-        /* --- ANA UYGULAMA DÜZENİ (ZOOM TARZI) --- */
-        #main-app { display: none; width: 100%; height: 100vh; flex-direction: row; }
-
-        /* SOL TARAF: 2 Sütunlu Kamera Izgarası */
-        #video-area { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+        .pro-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
         
-        .header-bar {
+        .pro-btn {
+            width: 100%; padding: 16px; background: var(--accent); color: white;
+            border: none; border-radius: 12px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: 0.2s; margin-bottom: 10px;
+        }
+        .pro-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .pro-btn.outline { background: transparent; border: 1px solid var(--success); color: var(--success); }
+        .pro-btn.outline:hover { background: rgba(16, 185, 129, 0.1); }
+
+        /* ANA UYGULAMA (GÖRÜNTÜ + CHAT) */
+        #app-screen { display: none; width: 100%; height: 100vh; flex-direction: row; }
+
+        /* VİDEO ALANI */
+        #video-section { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+        .top-bar {
             display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color);
+            background: var(--bg-panel); padding: 15px 25px; border-radius: 16px; margin-bottom: 20px;
+            border: 1px solid var(--border);
         }
+        .room-title { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .status-dot { width: 10px; height: 10px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); }
         
         #video-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            flex: 1;
-            align-content: start;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; flex: 1; align-content: start; overflow-y: auto; padding-right: 10px;
+        }
+        .video-box {
+            position: relative; width: 100%; aspect-ratio: 16/9;
+            background: #000; border-radius: 16px; overflow: hidden;
+            border: 2px solid var(--border); box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .name-tag {
+            position: absolute; bottom: 12px; left: 12px;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+            padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
         }
 
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #000;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--border-color);
-        }
-
-        video { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-        
-        .video-label {
-            position: absolute; bottom: 10px; left: 10px;
-            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
-            padding: 5px 10px; border-radius: 6px; font-size: 13px; font-weight: 500;
-        }
-
-        /* SAĞ TARAF: Sohbet Paneli */
-        #chat-sidebar {
-            width: 350px; background-color: var(--panel-bg);
-            border-left: 1px solid var(--border-color);
+        /* CHAT ALANI */
+        #chat-section {
+            width: 380px; background: var(--bg-panel); border-left: 1px solid var(--border);
             display: flex; flex-direction: column;
         }
-
-        .chat-header { padding: 20px; border-bottom: 1px solid var(--border-color); font-weight: 600; font-size: 16px; }
-
-        #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-header { padding: 20px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 16px; text-align: center; }
         
-        .message { padding: 12px 16px; border-radius: 12px; max-width: 85%; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
-        .my-message { align-self: flex-end; background-color: var(--primary); border-bottom-right-radius: 4px; }
-        .other-message { align-self: flex-start; background-color: var(--border-color); border-bottom-left-radius: 4px; }
+        #chat-messages {
+            flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;
+        }
+        .msg { display: flex; flex-direction: column; max-width: 85%; }
+        .msg.me { align-self: flex-end; }
+        .msg.other { align-self: flex-start; }
         
-        .msg-sender { font-size: 11px; opacity: 0.7; margin-bottom: 6px; font-weight: 600; }
+        .msg-sender { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; font-weight: 500; }
+        .msg.me .msg-sender { text-align: right; }
         
-        .msg-link { color: #93c5fd; text-decoration: none; font-weight: 500; }
-        .msg-link:hover { text-decoration: underline; }
+        .msg-bubble {
+            padding: 12px 16px; border-radius: 14px; font-size: 14px; line-height: 1.5; word-wrap: break-word;
+        }
+        .msg.me .msg-bubble { background: var(--accent); color: white; border-bottom-right-radius: 4px; }
+        .msg.other .msg-bubble { background: var(--bg-chat); color: white; border-bottom-left-radius: 4px; border: 1px solid var(--border); }
+        
+        #chat-form { padding: 20px; border-top: 1px solid var(--border); background: var(--bg-panel); display: flex; gap: 10px; }
+        #chat-input {
+            flex: 1; padding: 14px; background: var(--bg-chat); border: 1px solid var(--border);
+            color: white; border-radius: 12px; font-size: 14px; outline: none;
+        }
+        #chat-submit {
+            background: var(--accent); border: none; color: white; padding: 0 20px;
+            border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.2s;
+        }
+        #chat-submit:hover { background: var(--accent-hover); }
 
-        #message-form { display: flex; padding: 15px; border-top: 1px solid var(--border-color); background-color: var(--panel-bg); }
-        #message-input { flex: 1; padding: 12px; background-color: var(--bg-dark); color: white; border: 1px solid var(--border-color); border-radius: 8px 0 0 8px; outline: none; }
-        #message-form button { padding: 0 20px; background-color: var(--primary); color: white; border: none; border-radius: 0 8px 8px 0; cursor: pointer; font-weight: 600; transition: 0.2s; }
-        #message-form button:hover { background-color: var(--primary-hover); }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     </style>
 </head>
 <body>
 
-    <div id="login-container">
-        <h2>Power Odaları</h2>
-        <p>Gelişmiş Görüntülü Sesli Haberleşme Ağı</p>
-        <input type="text" id="username" class="auth-input" placeholder="Kullanıcı Adı" autocomplete="off">
-        <input type="password" id="password" class="auth-input" placeholder="Şifre">
-        <button id="login-btn" class="auth-btn">Odaya Katıl</button>
-        <button id="register-btn" class="auth-btn register">Yeni Profil Oluştur</button>
-        <div id="error-msg" style="color: var(--danger); margin-top: 15px; font-size: 13px; min-height: 15px;"></div>
+    <div id="login-screen">
+        <h2>PowerOdası</h2>
+        <p>Yüksek Kaliteli Ses ve Görüntü Ağı</p>
+        <div class="input-group"><input type="text" id="username" class="pro-input" placeholder="Kullanıcı Adı" autocomplete="off"></div>
+        <div class="input-group"><input type="password" id="password" class="pro-input" placeholder="Şifre"></div>
+        <button id="btn-login" class="pro-btn">Odaya Bağlan</button>
+        <button id="btn-register" class="pro-btn outline">Yeni Profil Oluştur</button>
+        <div id="error-box" style="color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 16px;"></div>
     </div>
 
-    <div id="main-app">
-        <div id="video-area">
-            <div class="header-bar">
-                <span id="user-info" style="font-size: 18px; font-weight: 600;">Bağlanılıyor...</span>
-                <button id="logout-btn" style="background-color: var(--danger); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500;">Bağlantıyı Kes</button>
+    <div id="app-screen">
+        
+        <div id="video-section">
+            <div class="top-bar">
+                <div class="room-title"><div class="status-dot"></div> <span id="my-name-display">Bağlanılıyor...</span></div>
+                <button id="btn-logout" style="background: var(--danger); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">Bağlantıyı Kes</button>
             </div>
             <div id="video-grid">
-                <div class="video-wrapper">
+                <div class="video-box" id="local-video-box">
                     <video id="local-video" autoplay muted playsinline></video>
-                    <div class="video-label" id="local-label">Sen</div>
+                    <div class="name-tag">Sen</div>
                 </div>
-                </div>
+            </div>
         </div>
 
-        <div id="chat-sidebar">
+        <div id="chat-section">
             <div class="chat-header">Oda Sohbeti</div>
-            <div id="messages"></div>
-            <form id="message-form">
-                <input type="text" id="message-input" placeholder="Bir şeyler yazın veya link yapıştırın..." autocomplete="off">
-                <button type="submit">Gönder</button>
+            <div id="chat-messages"></div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Mesaj gönder..." autocomplete="off">
+                <button type="submit" id="chat-submit">İlet</button>
             </form>
         </div>
+
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getDatabase, ref, push, onValue, set, onChildAdded, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAIcr33ABLSw_5jPbmHH7CDAIc5GNmma_k",
             authDomain: "mesaj-4daa5.firebaseapp.com",
             databaseURL: "https://mesaj-4daa5-default-rtdb.firebaseio.com",
             projectId: "mesaj-4daa5",
-            storageBucket: "mesaj-4daa5.firebasestorage.app",
-            messagingSenderId: "361724107709",
-            appId: "1:361724107709:web:4675793b1a32b51eb3d0d4"
+            storageBucket: "mesaj-4daa5.firebasestorage.app"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -180,132 +174,190 @@
         
         let currentUser = null;
         let localStream = null;
+        const peers = {}; // Diğer kullanıcıların bağlantıları
+        
+        // Google'ın Ücretsiz WebRTC Sunucuları (Güvenlik duvarlarını delip ses/görüntü iletmek için şart)
+        const iceServers = {
+            iceServers: [
+                { urls: 'stun:stun1.l.google.com:19302' },
+                { urls: 'stun:stun2.l.google.com:19302' }
+            ]
+        };
 
         const ui = {
-            loginContainer: document.getElementById('login-container'),
-            mainApp: document.getElementById('main-app'),
-            usernameInput: document.getElementById('username'),
-            passwordInput: document.getElementById('password'),
-            loginBtn: document.getElementById('login-btn'),
-            registerBtn: document.getElementById('register-btn'),
-            logoutBtn: document.getElementById('logout-btn'),
-            errorMsg: document.getElementById('error-msg'),
-            messageForm: document.getElementById('message-form'),
-            messageInput: document.getElementById('message-input'),
-            messages: document.getElementById('messages'),
-            userInfo: document.getElementById('user-info'),
+            loginScreen: document.getElementById('login-screen'),
+            appScreen: document.getElementById('app-screen'),
+            errorBox: document.getElementById('error-box'),
             localVideo: document.getElementById('local-video'),
-            localLabel: document.getElementById('local-label')
+            videoGrid: document.getElementById('video-grid'),
+            chatMessages: document.getElementById('chat-messages'),
+            chatInput: document.getElementById('chat-input'),
+            myNameDisplay: document.getElementById('my-name-display')
         };
 
-        const getDummyEmail = (username) => `${username.toLowerCase().trim()}@power.app`;
+        // Arka planda e-posta formatına çevirme (Gmail zorunluluğunu kaldıran yapı)
+        const getDummyEmail = (u) => `${u.toLowerCase().trim()}@power.app`;
 
-        // Giriş ve Kayıt İşlemleri
-        const handleAuth = async (action) => {
-            const user = ui.usernameInput.value;
-            const pass = ui.passwordInput.value;
-            if(!user || !pass) return ui.errorMsg.innerText = "Lütfen alanları doldurun.";
-            ui.errorMsg.innerText = "İşleniyor...";
-            
+        // --- GİRİŞ SİSTEMİ ---
+        const handleAuth = async (isLogin) => {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(!user || !pass) return ui.errorBox.innerText = "Kullanıcı adı ve şifre girin.";
+            ui.errorBox.innerText = "Bağlanılıyor...";
             try {
-                if(action === 'register') await createUserWithEmailAndPassword(auth, getDummyEmail(user), pass);
-                if(action === 'login') await signInWithEmailAndPassword(auth, getDummyEmail(user), pass);
-                ui.errorMsg.innerText = "";
+                if(isLogin) await signInWithEmailAndPassword(auth, getDummyEmail(user), pass);
+                else await createUserWithEmailAndPassword(auth, getDummyEmail(user), pass);
+                ui.errorBox.innerText = "";
             } catch (err) {
-                ui.errorMsg.innerText = action === 'login' ? "Kullanıcı adı veya şifre hatalı." : "Kayıt başarısız.";
+                ui.errorBox.innerText = "Hata! Bilgileri kontrol et.";
             }
         };
 
-        ui.registerBtn.addEventListener('click', () => handleAuth('register'));
-        ui.loginBtn.addEventListener('click', () => handleAuth('login'));
-
-        ui.logoutBtn.addEventListener('click', () => {
+        document.getElementById('btn-login').addEventListener('click', () => handleAuth(true));
+        document.getElementById('btn-register').addEventListener('click', () => handleAuth(false));
+        document.getElementById('btn-logout').addEventListener('click', () => {
             signOut(auth);
-            if(localStream) {
-                localStream.getTracks().forEach(track => track.stop());
-            }
+            if(localStream) localStream.getTracks().forEach(t => t.stop());
+            window.location.reload();
         });
 
-        // Yüksek Performanslı Kamera Başlatma (720p 30fps Kalitesinde Canlılık İçin)
-        async function startCamera() {
+        // --- WEBRTC (GERÇEK ZAMANLI SES VE GÖRÜNTÜ) ---
+        async function startCameraAndWebRTC() {
             try {
-                localStream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
-                    audio: true 
-                });
+                // Kamera ve Mikrofonu yüksek kalitede çek
+                localStream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: true });
                 ui.localVideo.srcObject = localStream;
-            } catch (error) {
-                console.error("Kamera başlatılamadı:", error);
-                alert("Görüntülü görüşme için kamera/mikrofon izni gereklidir.");
+
+                // Odaya katıldığını veritabanına yaz
+                const myRoomRef = ref(db, `roomUsers/${currentUser.uid}`);
+                set(myRoomRef, { name: currentUser.email.split('@')[0], joinedAt: Date.now() });
+
+                // Odadaki diğer kişileri dinle
+                onChildAdded(ref(db, 'roomUsers'), (snapshot) => {
+                    const targetUid = snapshot.key;
+                    if(targetUid !== currentUser.uid) {
+                        createPeerConnection(targetUid, true); // Yeni gelene teklif gönder
+                    }
+                });
+
+                // Sinyalleri (Teklif/Cevap) dinle
+                onChildAdded(ref(db, `signals/${currentUser.uid}`), async (snapshot) => {
+                    const signal = snapshot.val();
+                    const senderUid = signal.sender;
+                    
+                    if (!peers[senderUid]) createPeerConnection(senderUid, false);
+                    
+                    if (signal.type === 'offer') {
+                        await peers[senderUid].setRemoteDescription(new RTCSessionDescription(signal.data));
+                        const answer = await peers[senderUid].createAnswer();
+                        await peers[senderUid].setLocalDescription(answer);
+                        push(ref(db, `signals/${senderUid}`), { sender: currentUser.uid, type: 'answer', data: answer });
+                    } 
+                    else if (signal.type === 'answer') {
+                        await peers[senderUid].setRemoteDescription(new RTCSessionDescription(signal.data));
+                    } 
+                    else if (signal.type === 'ice') {
+                        await peers[senderUid].addIceCandidate(new RTCIceCandidate(signal.data));
+                    }
+                });
+
+            } catch (err) {
+                alert("Kamera ve Mikrofon izni vermen gerekiyor!");
             }
         }
 
-        // Kullanıcı Durum Yönetimi
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                ui.loginContainer.style.display = 'none';
-                ui.mainApp.style.display = 'flex';
-                const actualUsername = user.email.split('@')[0];
-                
-                // İlk harfi büyük yap
-                const formattedName = actualUsername.charAt(0).toUpperCase() + actualUsername.slice(1);
-                ui.userInfo.innerText = `${formattedName} - Canlı Oda`;
-                ui.localLabel.innerText = `${formattedName} (Sen)`;
-                
-                loadMessages();
-                startCamera();
-            } else {
-                currentUser = null;
-                ui.loginContainer.style.display = 'block';
-                ui.mainApp.style.display = 'none';
-            }
-        });
+        // Cihazları Bağlayan Ana Fonksiyon
+        function createPeerConnection(targetUid, isOffer) {
+            const peer = new RTCPeerConnection(iceServers);
+            peers[targetUid] = peer;
 
-        // Doğrudan Link Formatlayıcı 
-        function formatMessageText(text) {
-            const urlRegex = /(https?:\/\/[^\s]+)/g;
-            return text.replace(urlRegex, "<a href='$1' target='_blank' class='msg-link'>$1</a>");
+            // Kendi sesimizi ve görüntümüzü karşıya ekle
+            localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
+
+            // Karşıdan ses/görüntü geldiğinde ekrana bas!
+            peer.ontrack = (event) => {
+                if(!document.getElementById(`vid-${targetUid}`)) {
+                    const div = document.createElement('div');
+                    div.className = 'video-box';
+                    div.id = `box-${targetUid}`;
+                    div.innerHTML = `<video id="vid-${targetUid}" autoplay playsinline></video><div class="name-tag">Kullanıcı</div>`;
+                    ui.videoGrid.appendChild(div);
+                    document.getElementById(`vid-${targetUid}`).srcObject = event.streams[0];
+                }
+            };
+
+            // Bağlantı yollarını (ICE) Firebase üzerinden paylaş
+            peer.onicecandidate = (event) => {
+                if (event.candidate) {
+                    push(ref(db, `signals/${targetUid}`), { sender: currentUser.uid, type: 'ice', data: event.candidate });
+                }
+            };
+
+            // Teklif oluştur ve gönder
+            if (isOffer) {
+                peer.createOffer().then(offer => {
+                    peer.setLocalDescription(offer);
+                    push(ref(db, `signals/${targetUid}`), { sender: currentUser.uid, type: 'offer', data: offer });
+                });
+            }
         }
 
-        // Anlık Sohbet Yükleme
-        function loadMessages() {
-            const messagesRef = ref(db, 'roomChats');
-            onValue(messagesRef, (snapshot) => {
-                ui.messages.innerHTML = '';
+        // --- ULTRA PRO CHAT SİSTEMİ ---
+        function loadChat() {
+            onValue(ref(db, 'proChats'), (snapshot) => {
+                ui.chatMessages.innerHTML = '';
                 const data = snapshot.val();
                 if (data) {
-                    const msgs = Object.values(data).sort((a, b) => a.timestamp - b.timestamp);
-                    msgs.forEach(msg => {
-                        const isMe = msg.senderId === currentUser.uid;
-                        const div = document.createElement('div');
-                        div.className = `message ${isMe ? 'my-message' : 'other-message'}`;
+                    Object.values(data).sort((a,b) => a.time - b.time).forEach(msg => {
+                        const isMe = msg.uid === currentUser.uid;
+                        const msgDiv = document.createElement('div');
+                        msgDiv.className = `msg ${isMe ? 'me' : 'other'}`;
                         
-                        const formattedText = formatMessageText(msg.text);
-                        div.innerHTML = `<div class="msg-sender">${msg.senderName}</div><div>${formattedText}</div>`;
-                        ui.messages.appendChild(div);
+                        // Linkleri tıklanabilir yap
+                        const text = msg.text.replace(/(https?:\/\/[^\s]+)/g, "<a href='$1' target='_blank' style='color:#A5B4FC; text-decoration:underline;'>$1</a>");
+                        
+                        msgDiv.innerHTML = `
+                            <div class="msg-sender">${msg.name}</div>
+                            <div class="msg-bubble">${text}</div>
+                        `;
+                        ui.chatMessages.appendChild(msgDiv);
                     });
-                    ui.messages.scrollTop = ui.messages.scrollHeight;
+                    ui.chatMessages.scrollTop = ui.chatMessages.scrollHeight;
                 }
             });
         }
 
-        // Mesaj Gönderme
-        ui.messageForm.addEventListener('submit', async (e) => {
+        document.getElementById('chat-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const text = ui.messageInput.value.trim();
-            if (!text) return;
+            const text = ui.chatInput.value.trim();
+            if(!text) return;
             
-            const actualUsername = currentUser.email.split('@')[0];
-            const formattedName = actualUsername.charAt(0).toUpperCase() + actualUsername.slice(1);
-
-            await push(ref(db, 'roomChats'), {
+            push(ref(db, 'proChats'), {
+                uid: currentUser.uid,
+                name: currentUser.email.split('@')[0].toUpperCase(),
                 text: text,
-                senderId: currentUser.uid,
-                senderName: formattedName,
-                timestamp: Date.now()
+                time: Date.now()
             });
-            ui.messageInput.value = '';
+            ui.chatInput.value = '';
+        });
+
+        // --- ANA DURUM KONTROLÜ ---
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                ui.loginScreen.style.display = 'none';
+                ui.appScreen.style.display = 'flex';
+                ui.myNameDisplay.innerText = `${user.email.split('@')[0].toUpperCase()} - Aktif Oda`;
+                
+                // Eski sinyalleri temizle (Bugları önler)
+                remove(ref(db, `signals/${currentUser.uid}`));
+                
+                loadChat();
+                startCameraAndWebRTC();
+            } else {
+                ui.loginScreen.style.display = 'block';
+                ui.appScreen.style.display = 'none';
+            }
         });
     </script>
 </body>
